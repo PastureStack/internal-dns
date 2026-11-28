@@ -1,6 +1,6 @@
 # Internal DNS
 
-Linux runtime **`v0.17.16`** uses Go 1.27.4, Ubuntu 26.04 APT 3.2.1ubuntu0.1 and glibc 2.43-2ubuntu2.7. See the [release and SBOM](https://github.com/PastureStack/internal-dns/releases/tag/v0.17.16).
+Linux runtime **`v0.17.17`** uses Go 1.27.4, Ubuntu 26.04 APT 3.2.1ubuntu0.1 and glibc 2.43-2ubuntu2.7. See the [release and SBOM](https://github.com/PastureStack/internal-dns/releases/tag/v0.17.17).
 
 The shared bundle includes the official Brotli decoder fix for CVE-2026-111497.
 
@@ -31,7 +31,7 @@ make build
 ```
 
 `scripts/build` also cross-compiles `windows/amd64`. The Linux image is
-`ghcr.io/pasturestack/internal-dns:v0.17.16`; Catalog selection follows its release and integration gates.
+`ghcr.io/pasturestack/internal-dns:v0.17.17`; Catalog selection follows its release and integration gates.
 The separately versioned Windows Server 2022 image remains
 `ghcr.io/pasturestack/internal-dns-windows:v0.17.12`. The Windows image remains separately
 versioned and is not rebuilt by this Linux release.
@@ -67,3 +67,7 @@ default:
 Use only disposable DNS zones, metadata, and credentials in tests. See [SECURITY.md](SECURITY.md), [LICENSE](LICENSE), [ORIGIN.md](ORIGIN.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Security micro-updates are constrained by `security/ubuntu-security-packages.lock` to the signed Ubuntu 26.04 snapshot of 2026-10-23; the general package snapshot remains unchanged. Builds record the resulting package versions in `/usr/share/pasturestack/ubuntu-security-packages.tsv`. Existing runtime and firewall contracts are unchanged.
+
+The runtime consumes Ubuntu 26.04 signed Kerberos security packages
+`1.22.1-2ubuntu4.3` (USN-9202-1). Only installed packages are upgraded;
+service arguments, network ownership and persistent data contracts are unchanged.
